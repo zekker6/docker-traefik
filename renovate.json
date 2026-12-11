@@ -2,5 +2,23 @@
   "extends": [
     "github>zekker6/renovate-config",
     "github>zekker6/renovate-config:automerge-github-actions"
+  ],
+  "packageRules": [
+    {
+      "description": "Automerge traefik image minor and patch updates",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "traefik"
+      ],
+      "automerge": true,
+      "automergeType": "branch",
+      "requiredStatusChecks": null,
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ]
+    }
   ]
 }
